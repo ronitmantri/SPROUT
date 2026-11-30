@@ -120,6 +120,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 footer .brand{color:#fff;font-size:1.1rem}
 footer .logo{width:26px;height:26px}
 
+
+/* contact popup */
+dialog.pop{border:0;border-radius:28px;padding:40px 36px 34px;width:min(440px,100% - 32px);background:var(--paper);color:var(--ink);text-align:center;box-shadow:0 40px 90px -20px rgba(5,40,20,.6)}
+dialog.pop::backdrop{background:rgba(10,47,26,.62);backdrop-filter:blur(3px)}
+dialog.pop .logo{width:56px;height:56px;margin:0 auto 18px}
+dialog.pop h3{font-family:var(--display);font-weight:800;font-size:1.8rem;letter-spacing:-.02em;line-height:1.1}
+dialog.pop p{color:var(--muted);margin-top:10px}
+.mail{display:block;margin:22px 0 6px;padding:14px 18px;border-radius:16px;background:var(--mint);font-weight:600;font-size:1.1rem;color:var(--leaf-deep);word-break:break-all;user-select:all}
+.pop .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.pop .x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:0;background:transparent;cursor:pointer;font-size:1.5rem;line-height:1;color:var(--muted)}
+.pop .x:hover{background:var(--mint);color:var(--ink)}
+@media (prefers-reduced-motion:no-preference){dialog.pop[open]{animation:pop .25s ease}@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}}}
+
 @media (max-width:900px){
   .nav ul{display:none}
   .hero .wrap,.specs .wrap{grid-template-columns:1fr}
@@ -167,7 +180,7 @@ footer .logo{width:26px;height:26px}
         <li><a href="#specs">Specs</a></li>
       </ul>
     </nav>
-    <a class="btn small" href="mailto:ron.mantri@gmail.com?subject=Sprout%20enquiry">Contact</a>
+    <button class="btn small" type="button" data-contact>Contact</button>
   </div>
 </header>
 
@@ -179,7 +192,7 @@ footer .logo{width:26px;height:26px}
         <h1>Your plant can finally tell you what it needs.</h1>
         <p class="lead">Sprout is a plant pot with a built-in moisture sensor. It connects over Wi-Fi and shows your soil moisture on a simple web page, on any device.</p>
         <div class="cta">
-          <a class="btn light" href="mailto:ron.mantri@gmail.com?subject=Sprout%20enquiry">Contact us</a>
+          <button class="btn light" type="button" data-contact>Contact us</button>
           <a class="btn ghost" href="#how">See how it works</a>
         </div>
         <p class="meta">Works with any device. Powered by USB-C.</p>
@@ -270,7 +283,7 @@ footer .logo{width:26px;height:26px}
     <div class="wrap">
       <h2>Want a Sprout?</h2>
       <p class="sub">Questions, orders or ideas, send us an email and we’ll get back to you.</p>
-      <p style="margin-top:36px"><a class="btn" href="mailto:ron.mantri@gmail.com?subject=Sprout%20enquiry">Contact us</a></p>
+      <p style="margin-top:36px"><button class="btn" type="button" data-contact>Contact us</button></p>
       <p class="msg"><a href="mailto:ron.mantri@gmail.com">ron.mantri@gmail.com</a></p>
     </div>
   </section>
@@ -284,5 +297,28 @@ footer .logo{width:26px;height:26px}
 </footer>
 
 
+
+<dialog class="pop" id="contactPop" aria-labelledby="popTitle">
+  <button class="x" type="button" aria-label="Close" data-close>&times;</button>
+  <svg class="logo" aria-hidden="true"><use href="#logo"/></svg>
+  <h3 id="popTitle">Email me to get a Sprout</h3>
+  <p>Send a message and I’ll get back to you.</p>
+  <span class="mail">ron.mantri@gmail.com</span>
+  <div class="row">
+    <button class="btn" type="button" id="copyMail">Copy email</button>
+    <a class="btn ghost" href="mailto:ron.mantri@gmail.com?subject=Sprout%20enquiry">Open email app</a>
+  </div>
+</dialog>
+
+<script>
+  var pop=document.getElementById('contactPop'),copyBtn=document.getElementById('copyMail');
+  document.querySelectorAll('[data-contact]').forEach(function(b){b.addEventListener('click',function(){pop.showModal()})});
+  pop.querySelector('[data-close]').addEventListener('click',function(){pop.close()});
+  pop.addEventListener('click',function(e){if(e.target===pop)pop.close()});
+  copyBtn.addEventListener('click',function(){
+    var done=function(){copyBtn.textContent='Copied';setTimeout(function(){copyBtn.textContent='Copy email'},1800)};
+    if(navigator.clipboard){navigator.clipboard.writeText('ron.mantri@gmail.com').then(done,done)}else{done()}
+  });
+</script>
 </body>
 </html>
