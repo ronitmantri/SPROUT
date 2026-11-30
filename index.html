@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprout – the smart plant pot</title>
+<meta name="description" content="Sprout is a smart plant pot that measures soil moisture and shows it on a web page you can open on any device.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --leaf:#1E9E4F;
+  --leaf-deep:#0E5A2C;
+  --moss:#0A2F1A;
+  --mint:#E6F6EA;
+  --paper:#F7FBF6;
+  --soil:#6B4A32;
+  --ink:#10241A;
+  --muted:#4F6659;
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--leaf-deep);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+
+/* nav */
+header.nav{position:sticky;top:0;z-index:20;background:rgba(247,251,246,.88);backdrop-filter:blur(10px);border-bottom:1px solid rgba(16,36,26,.08)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:800;font-size:1.35rem;letter-spacing:-.02em}
+.logo{width:34px;height:34px;flex:none}
+.nav ul{display:flex;gap:28px;list-style:none;padding:0}
+.nav ul a{text-decoration:none;font-weight:500;color:var(--muted)}
+.nav ul a:hover{color:var(--ink)}
+.btn{display:inline-block;font-family:var(--body);font-weight:600;font-size:1rem;text-decoration:none;border:0;cursor:pointer;border-radius:999px;padding:13px 26px;background:var(--leaf);color:#fff;transition:background .2s,transform .2s}
+.btn:hover{background:var(--leaf-deep);transform:translateY(-1px)}
+.btn.light{background:#fff;color:var(--moss)}
+.btn.light:hover{background:var(--mint)}
+.btn.small{padding:10px 20px;font-size:.95rem}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--leaf);color:#fff}
+.hero .bigstar{position:absolute;right:-8%;top:50%;width:min(780px,95vw);aspect-ratio:1;transform:translateY(-50%);opacity:.16;animation:turn 90s linear infinite}
+@keyframes turn{to{transform:translateY(-50%) rotate(360deg)}}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:84px 0 92px}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(2.8rem,6.4vw,5.2rem);line-height:.98;letter-spacing:-.035em}
+.hero p.lead{font-size:1.2rem;max-width:30em;margin:22px 0 34px;color:rgba(255,255,255,.92)}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero .btn.ghost{color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+.hero .btn.ghost:hover{background:#fff;color:var(--moss)}
+.hero .meta{margin-top:30px;font-size:.95rem;color:rgba(255,255,255,.85)}
+.stage{position:relative;display:grid;place-items:center}
+.stage .disc{position:absolute;width:88%;aspect-ratio:1;border-radius:50%;background:var(--leaf-deep);opacity:.55}
+.stage img{position:relative;width:min(470px,100%);border-radius:28px;box-shadow:0 40px 70px -30px rgba(5,40,20,.65)}
+.chip{position:absolute;background:#fff;color:var(--ink);border-radius:16px;padding:10px 16px;font-size:.9rem;font-weight:600;box-shadow:0 14px 30px -14px rgba(5,40,20,.55);display:flex;align-items:center;gap:10px}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--leaf);flex:none}
+.chip.a{left:-2%;top:14%}
+.chip.b{right:-2%;bottom:16%}
+.chip small{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
+
+/* sections */
+section{padding:104px 0}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4vw,3.1rem);line-height:1.05;letter-spacing:-.03em;max-width:16em}
+.sub{color:var(--muted);font-size:1.1rem;max-width:34em;margin-top:16px}
+
+/* features */
+.features .grid{margin-top:56px;display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.card{border-radius:26px;padding:32px;background:var(--mint)}
+.card h3{font-family:var(--display);font-size:1.45rem;letter-spacing:-.02em;line-height:1.15;margin:18px 0 10px}
+.card p{color:var(--muted)}
+.card .ic{width:48px;height:48px;border-radius:14px;background:var(--leaf);display:grid;place-items:center}
+.card .ic svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.f1{grid-column:span 3}
+.f2{grid-column:span 3;background:var(--moss);color:#fff}
+.f2 p{color:rgba(255,255,255,.78)}
+.f3,.f4,.f5{grid-column:span 2}
+.f4{background:#fff;box-shadow:inset 0 0 0 2px var(--mint)}
+.meter{margin-top:22px;height:14px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden}
+.meter span{display:block;height:100%;width:64%;background:var(--leaf);border-radius:99px}
+.meterlabel{display:flex;justify-content:space-between;font-size:.85rem;margin-top:8px;color:rgba(255,255,255,.75)}
+
+/* how */
+.how{background:var(--mint)}
+.steps{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;list-style:none;padding:0;counter-reset:s}
+.steps li{position:relative;padding-top:74px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;width:54px;height:54px;border-radius:50%;background:var(--leaf);color:#fff;font-family:var(--display);font-weight:800;font-size:1.5rem;display:grid;place-items:center}
+.steps li::after{content:"";position:absolute;top:27px;left:70px;right:-28px;border-top:2px dashed rgba(14,90,44,.35)}
+.steps li:last-child::after{display:none}
+.steps h3{font-family:var(--display);font-size:1.4rem;letter-spacing:-.02em;margin-bottom:8px}
+.steps p{color:var(--muted)}
+
+/* specs */
+.specs .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.specs img{border-radius:28px;background:var(--mint)}
+dl{margin-top:30px}
+dl div{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-bottom:1px solid rgba(16,36,26,.12)}
+dt{color:var(--muted)}
+dd{font-weight:600;text-align:right}
+
+/* cta */
+.final{background:var(--moss);color:#fff;position:relative;overflow:hidden;text-align:center}
+.final .bigstar{position:absolute;left:50%;top:50%;width:620px;max-width:130vw;transform:translate(-50%,-50%);opacity:.07}
+.final .wrap{position:relative}
+.final h2{margin-inline:auto}
+.final .sub{margin-inline:auto;color:rgba(255,255,255,.78)}
+.signup{margin:36px auto 0;display:flex;gap:10px;max-width:480px;flex-wrap:wrap;justify-content:center}
+.signup input{flex:1 1 240px;border:0;border-radius:999px;padding:14px 22px;font:inherit;color:var(--ink)}
+.signup input::placeholder{color:#7b8f83}
+.msg{margin-top:16px;min-height:1.6em;color:#9BE5B3;font-weight:500}
+
+footer{background:var(--moss);color:rgba(255,255,255,.65);padding:30px 0 44px;font-size:.92rem;border-top:1px solid rgba(255,255,255,.1)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer .brand{color:#fff;font-size:1.1rem}
+footer .logo{width:26px;height:26px}
+
+@media (max-width:900px){
+  .nav ul{display:none}
+  .hero .wrap,.specs .wrap{grid-template-columns:1fr}
+  .hero .wrap{padding:56px 0 72px}
+  .stage{margin-top:20px}
+  .features .grid{grid-template-columns:1fr}
+  .f1,.f2,.f3,.f4,.f5{grid-column:auto}
+  .steps{grid-template-columns:1fr;gap:34px}
+  .steps li::after{display:none}
+  section{padding:76px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero .bigstar{animation:none}
+  html{scroll-behavior:auto}
+  .btn{transition:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Reusable logo: green tile, large centered asterisk -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="star" viewBox="0 0 100 100">
+      <g stroke="currentColor" stroke-width="13" stroke-linecap="round">
+        <line x1="50" y1="10" x2="50" y2="90"/>
+        <line x1="15.4" y1="30" x2="84.6" y2="70"/>
+        <line x1="15.4" y1="70" x2="84.6" y2="30"/>
+      </g>
+    </symbol>
+    <symbol id="logo" viewBox="0 0 100 100">
+      <rect width="100" height="100" rx="24" fill="#1E9E4F"/>
+      <use href="#star" x="12" y="12" width="76" height="76" color="#fff"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Sprout home"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg>Sprout</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#specs">Specs</a></li>
+      </ul>
+    </nav>
+    <a class="btn small" href="mailto:ron.mantri@gmail.com?subject=Sprout%20enquiry">Contact</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="padding:0">
+    <svg class="bigstar" aria-hidden="true" style="color:#fff"><use href="#star"/></svg>
+    <div class="wrap">
+      <div>
+        <h1>Your plant can finally tell you what it needs.</h1>
+        <p class="lead">Sprout is a plant pot with a built-in moisture sensor. It connects over Wi-Fi and shows your soil moisture on a simple web page, on any device.</p>
+        <div class="cta">
+          <a class="btn light" href="mailto:ron.mantri@gmail.com?subject=Sprout%20enquiry">Contact us</a>
+          <a class="btn ghost" href="#how">See how it works</a>
+        </div>
+        <p class="meta">Works with any device. Powered by USB-C.</p>
+      </div>
+      <div class="stage">
+        <div class="disc" aria-hidden="true"></div>
+        <img src="https://i.ibb.co/RT8xzFwG/Minimalist-Cubic-Planter-with-Green-Cube-Plant.png" alt="Sprout, a minimalist cubic planter holding a green plant" width="470" height="470">
+        <div class="chip a"><i></i><div>Soil moisture<small>Perfect, 62%</small></div></div>
+        <div class="chip b"><i></i><div>Live on Wi-Fi<small>Open on any device</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <div class="wrap">
+      <h2>One job, done simply.</h2>
+      <p class="sub">A moisture sensor sits inside the pot, out of sight. You check the reading on a web page.</p>
+      <div class="grid">
+        <article class="card f1">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></div>
+          <h3>Knows when it’s thirsty</h3>
+          <p>A soil probe measures moisture, so you water when the plant needs it, not on a guess.</p>
+        </article>
+        <article class="card f2">
+          <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+          <h3>A web page, on any device</h3>
+          <p>Open it on your phone, tablet or laptop. No app to install.</p>
+          <div class="meter" role="img" aria-label="Soil moisture 62%"><span></span></div>
+          <div class="meterlabel"><span>Soil moisture</span><span>62%</span></div>
+        </article>
+        <article class="card f3">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r=".8"/></svg></div>
+          <h3>Connects over Wi-Fi</h3>
+          <p>Join your home network once and Sprout reports in by itself.</p>
+        </article>
+        <article class="card f4">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0V7zM12 17v5"/></svg></div>
+          <h3>USB-C powered, very low power</h3>
+          <p>Plug in any USB-C charger. Sprout barely sips power, so it’s cheap to leave on.</p>
+        </article>
+        <article class="card f5">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M3 7l9 5 9-5"/></svg></div>
+          <h3>Made from PLA</h3>
+          <p>The pot is printed in PLA, a plant-based plastic.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <div class="wrap">
+      <h2>Set it up in three minutes.</h2>
+      <ol class="steps">
+        <li>
+          <h3>Plant</h3>
+          <p>Put your plant into the pot with its soil. The probe sits beside the roots.</p>
+        </li>
+        <li>
+          <h3>Connect</h3>
+          <p>Plug in the USB-C cable and join Sprout to your Wi-Fi.</p>
+        </li>
+        <li>
+          <h3>Check</h3>
+          <p>Open the Sprout web page on any device to see how moist the soil is.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="specs" id="specs">
+    <div class="wrap">
+      <img src="https://i.ibb.co/RT8xzFwG/Minimalist-Cubic-Planter-with-Green-Cube-Plant.png" alt="Sprout planter, front view" width="520" height="520" loading="lazy">
+      <div>
+        <h2>Small details, done carefully.</h2>
+        <dl>
+          <div><dt>Sensor</dt><dd>Soil moisture</dd></div>
+          <div><dt>Connection</dt><dd>Wi-Fi</dd></div>
+          <div><dt>Power</dt><dd>USB-C, low power consumption</dd></div>
+          <div><dt>Material</dt><dd>PLA</dd></div>
+          <div><dt>Works with</dt><dd>Any device with a web browser</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="final" id="contact">
+    <svg class="bigstar" aria-hidden="true" style="color:#fff"><use href="#star"/></svg>
+    <div class="wrap">
+      <h2>Want a Sprout?</h2>
+      <p class="sub">Questions, orders or ideas, send us an email and we’ll get back to you.</p>
+      <p style="margin-top:36px"><a class="btn" href="mailto:ron.mantri@gmail.com?subject=Sprout%20enquiry">Contact us</a></p>
+      <p class="msg"><a href="mailto:ron.mantri@gmail.com">ron.mantri@gmail.com</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg>Sprout</a>
+    <span>© 2026 Sprout. Made for people who keep forgetting to water.</span>
+  </div>
+</footer>
+
+
+</body>
+</html>
